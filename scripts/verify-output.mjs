@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
+const searchConsoleFile = 'google767d5e8d44006013.html';
 const languages = ['en', 'tr', 'de', 'es', 'pt'];
 /** @type {Array<'time-market' | 'time-thief' | 'slow-dodge'>} */
 const games = ['time-market', 'time-thief', 'slow-dodge'];
@@ -105,6 +106,10 @@ for (const game of games) {
 for (const asset of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
   await stat(path.join(dist, asset));
 }
+
+const publicVerificationFile = await readFile(path.join(root, 'public', searchConsoleFile));
+const builtVerificationFile = await readFile(path.join(dist, searchConsoleFile));
+assert.ok(publicVerificationFile.equals(builtVerificationFile), 'Google Search Console verification file is copied unchanged');
 
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 assert.equal((sitemap.match(/<url>/g) ?? []).length, 35, 'sitemap contains all localized pages');
