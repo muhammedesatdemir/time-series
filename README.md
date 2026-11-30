@@ -1,3 +1,5 @@
+**Language:** [English](README.md) · [Türkçe](README.tr.md)
+
 # Demrivo Time Series
 
 **Demrivo Time Series** is a studio portfolio for three compact Android arcade games built around time, timing and
