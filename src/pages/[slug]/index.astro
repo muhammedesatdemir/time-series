@@ -1,0 +1,143 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import { GAMES, GAME_IDS, googlePlayUrl, type GameId } from '../../data/games';
+import type { PageId } from '../../data/routes';
+import { SITE_COPY, type Lang } from '../../data/siteCopy';
+import { localizedPath, localizedUrl } from '../../utils/urls';
+import { withBase } from '../../config/site';
+
+export function getStaticPaths() {
+  return GAME_IDS.map((id) => ({ params: { slug: GAMES[id].slug }, props: { id, lang: 'en' as const } }));
+}
+
+const { id, lang } = Astro.props as { id: GameId; lang: Lang };
+const game = GAMES[id];
+const text = game.translations[lang];
+const copy = SITE_COPY[lang];
+const page: PageId = `game:${id}`;
+const title = `${text.title} — ${text.subtitle} | ${copy.studioEyebrow}`;
+const description = text.description;
+const storeUrl = googlePlayUrl(game);
+const gamePageUrl = localizedUrl(lang, page);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'VideoGame',
+      '@id': `${gamePageUrl}#game`,
+      name: text.title,
+      description: text.description,
+      genre: game.genre,
+      gamePlatform: 'Android',
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Android',
+      url: gamePageUrl,
+      publisher: { '@type': 'Organization', name: 'Demrivo Time Series' },
+      sameAs: storeUrl,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: text.title,
+      description: text.description,
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Android',
+      installUrl: storeUrl,
+      url: gamePageUrl,
+      publisher: { '@type': 'Organization', name: 'Demrivo Time Series' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: text.faqs.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+};
+---
+
+<SiteLayout title={title} description={description} lang={lang} page={page} ogImage={game.ogImage}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </Fragment>
+  <main id="main">
+    <article>
+      <section class="product-hero content-width">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href={localizedPath(lang, 'hub')}>{copy.breadcrumbHome}</a><span aria-hidden="true">/</span><span>{text.title}</span>
+        </nav>
+        <div class="product-heading">
+          <div>
+            <p class="eyebrow">{copy.studioEyebrow}</p>
+            <h1>{text.title}</h1>
+            <p class="lead">{text.tagline}</p>
+            <p class="hero-copy">{text.description}</p>
+            <div class="action-row">
+              <a class="button button-primary" href={storeUrl} aria-label={copy.playStoreFor.replace('{game}', text.title)}>{copy.playStore} <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href={localizedPath(lang, `privacy:${id}`)}>{copy.privacyLink}</a>
+            </div>
+          </div>
+          <div class="product-art">
+            <img src={withBase(game.icon)} alt={`${text.title} app icon`} width="210" height="210" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="play-heading">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.howItPlays}</p>
+            <h2 id="play-heading">{text.title}</h2>
+            <p>{text.mechanic}</p>
+          </div>
+          <div class="product-details">
+            <section class="info-panel" aria-labelledby="modes-heading">
+              <h2 id="modes-heading">{copy.modesLabel}</h2>
+              <ul>{text.modes.map((mode) => <li>{mode}</li>)}</ul>
+            </section>
+            <section class="info-panel" aria-labelledby="features-heading">
+              <h2 id="features-heading">{copy.featuresLabel}</h2>
+              <ul>{text.features.map((feature) => <li>{feature}</li>)}</ul>
+            </section>
+          </div>
+          {text.disclaimer && <p class="disclaimer">{text.disclaimer}</p>}
+          <p class="note">{text.session} {text.offline}</p>
+        </div>
+      </section>
+
+      <div class="content-width">
+        <ScreenshotGallery
+          game={id}
+          lang={lang}
+          label={copy.screenshotLabel}
+          fallback={copy.screenshotFallback}
+          icon={game.icon}
+          chest={game.chest}
+          title={text.title}
+        />
+      </div>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.faqHeading}</p>
+            <h2 id="faq-heading">{copy.faqHeading}</h2>
+          </div>
+          <div class="faq-list">
+            {text.faqs.map((faq) => (
+              <details>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div class="sticky-cta">
+        <a class="button button-primary" href={storeUrl} aria-label={copy.playStoreFor.replace('{game}', text.title)}>{copy.playStore}</a>
+      </div>
+    </article>
+  </main>
+</SiteLayout>

@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import { GAMES, GAME_IDS, type GameId } from '../../../../data/games';
+import type { PageId } from '../../../../data/routes';
+import { LANGS, SITE_COPY, type Lang } from '../../../../data/siteCopy';
+import { localizedPath } from '../../../../utils/urls';
+
+export function getStaticPaths() {
+  return LANGS.filter((lang) => lang !== 'en').flatMap((lang) =>
+    GAME_IDS.map((id) => ({ params: { lang, slug: GAMES[id].slug }, props: { id, lang } })),
+  );
+}
+
+const { id, lang } = Astro.props as { id: GameId; lang: Lang };
+const game = GAMES[id];
+const text = game.translations[lang];
+const copy = SITE_COPY[lang];
+const page: PageId = `privacy:${id}`;
+const title = `${copy.privacyHeading} — ${text.title} | ${copy.studioEyebrow}`;
+const description = copy.privacyIntro.replace('{game}', text.title);
+---
+
+<SiteLayout title={title} description={description} lang={lang} page={page}>
+  <main id="main">
+    <article class="content-width">
+      <header class="privacy-header">
+        <nav class="breadcrumbs" aria-label={copy.breadcrumbHome}>
+          <a href={localizedPath(lang, 'hub')}>{copy.breadcrumbHome}</a>
+          <span aria-hidden="true">/</span>
+          <a href={localizedPath(lang, `game:${id}`)}>{text.title}</a>
+          <span aria-hidden="true">/</span>
+          <span>{copy.privacyHeading}</span>
+        </nav>
+        <p class="eyebrow">{copy.studioEyebrow}</p>
+        <h1>{copy.privacyHeading}</h1>
+        <p class="lead">{text.title}</p>
+        <p class="privacy-updated">{copy.privacyDate}</p>
+      </header>
+      <div class="privacy-copy">
+        <p>{description}</p>
+        <p>{copy.privacyNoAccount}</p>
+        <section>
+          <h2>{copy.privacyAgeHeading}</h2>
+          <p>{copy.privacyAgeBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyDataHeading}</h2>
+          <h3>{copy.privacyLocalHeading}</h3>
+          <p>{copy.privacyLocalBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyAdsHeading}</h2>
+          <p>{copy.privacyAdsBody}</p>
+          <p><a href="https://policies.google.com/privacy" rel="noopener noreferrer">{copy.privacyGoogleLink}</a></p>
+        </section>
+        <section>
+          <h2>{copy.privacySharingHeading}</h2>
+          <p>{copy.privacySharingBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyRetentionHeading}</h2>
+          <p>{copy.privacyRetentionBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyRightsHeading}</h2>
+          <p>{copy.privacyRightsBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacySecurityHeading}</h2>
+          <p>{copy.privacySecurityBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyChildrenHeading}</h2>
+          <p>{copy.privacyChildrenBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyExternalHeading}</h2>
+          <p>{copy.privacyExternalBody}</p>
+        </section>
+        <section>
+          <h2>{copy.privacyContactHeading}</h2>
+          <p>{copy.privacyContactBody}</p>
+          <p><a href="mailto:support.demrivo@gmail.com">support.demrivo@gmail.com</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+</SiteLayout>

@@ -1,0 +1,109 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { GAMES, GAME_IDS } from '../../data/games';
+import { LANGS, SITE_COPY, type Lang } from '../../data/siteCopy';
+import { localizedPath } from '../../utils/urls';
+import { withBase } from '../../config/site';
+
+export function getStaticPaths() {
+  return LANGS.filter((lang) => lang !== 'en').map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const copy = SITE_COPY[lang];
+const title = `${copy.studioEyebrow} — ${copy.hubTitle}`;
+const description = copy.hubIntro;
+---
+
+<SiteLayout title={title} description={description} lang={lang} page="hub">
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">{copy.studioEyebrow}</p>
+        <h1>{copy.hubTitle}</h1>
+        <p class="hero-copy">{copy.hubIntro}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#games">{copy.navGames}</a>
+          <a class="button button-secondary" href="#compare">{copy.comparisonTitle}</a>
+        </div>
+        <p class="note">{copy.hubOfflineNote}</p>
+      </div>
+    </section>
+
+    <section class="section" id="games" aria-labelledby="games-heading">
+      <div class="content-width">
+        <div class="section-heading">
+          <p class="eyebrow">{copy.navGames}</p>
+          <h2 id="games-heading">{copy.hubTitle}</h2>
+        </div>
+        <div class="game-grid">
+          {GAME_IDS.map((id) => {
+            const game = GAMES[id];
+            const text = game.translations[lang];
+            return (
+              <article class="game-card">
+                <div class="game-card-head">
+                  <img class="game-icon" src={withBase(game.icon)} alt="" width="64" height="64" />
+                  <div>
+                    <h3>{text.title}</h3>
+                    <p class="subhead">{text.subtitle}</p>
+                  </div>
+                </div>
+                <p>{text.tagline}</p>
+                <a class="button button-primary" href={localizedPath(lang, `game:${id}`)}>{copy.detailsLink}</a>
+                <div class="game-card-links">
+                  <a class="mini-link" href={`https://play.google.com/store/apps/details?id=${game.packageId}`} aria-label={copy.playStoreFor.replace('{game}', text.title)}>
+                    <span aria-hidden="true">↗</span> {copy.playStore}
+                  </a>
+                  <a class="mini-link" href={localizedPath(lang, `privacy:${id}`)}>{copy.privacyLink}</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-heading">
+      <div class="content-width">
+        <div class="section-heading">
+          <p class="eyebrow">{copy.navGames}</p>
+          <h2 id="compare-heading">{copy.comparisonTitle}</h2>
+          <p>{copy.comparisonDescription}</p>
+        </div>
+        <div class="table-wrap" role="region" aria-label={copy.comparisonTitle} tabindex="0">
+          <table class="comparison-table">
+            <caption>{copy.comparisonDescription}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{copy.comparisonGame}</th>
+                <th scope="col">{copy.comparisonMechanic}</th>
+                <th scope="col">{copy.comparisonModes}</th>
+                <th scope="col">{copy.comparisonSession}</th>
+                <th scope="col">{copy.comparisonOffline}</th>
+                <th scope="col">{copy.comparisonAudience}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {GAME_IDS.map((id) => {
+                const game = GAMES[id];
+                const text = game.translations[lang];
+                return (
+                  <tr>
+                    <th scope="row"><a href={localizedPath(lang, `game:${id}`)}>{text.title}</a></th>
+                    <td>{text.mechanic}</td>
+                    <td>{text.modes.join(' ')}</td>
+                    <td>{text.session}</td>
+                    <td>{text.offline}</td>
+                    <td>{text.audience}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">{copy.offlineDisclaimer}</p>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

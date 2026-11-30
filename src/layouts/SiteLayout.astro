@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE_ORIGIN, withBase } from '../config/site';
+import { languageAlternates, type PageId } from '../data/routes';
+import { LANGS, SITE_COPY, type Lang } from '../data/siteCopy';
+import { localeTag, localizedUrl } from '../utils/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  page: PageId;
+  ogImage?: string;
+}
+
+const { title, description, lang, page, ogImage } = Astro.props;
+const copy = SITE_COPY[lang];
+const canonical = localizedUrl(lang, page);
+const alternates = languageAlternates(page);
+const socialImage = new URL(withBase(ogImage ?? '/images/og/studio.png'), `${SITE_ORIGIN}/`).toString();
+const otherLocales = LANGS.filter((option) => option !== lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060b14" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    {alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={localizedUrl(item.lang === 'x-default' ? 'en' : item.lang, page)} />)}
+    <link rel="icon" type="image/svg+xml" href={withBase('/images/games/time-market/icon.svg')} />
+    <link rel="preconnect" href="https://play.google.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Demrivo Time Series" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeTag(lang)} />
+    {otherLocales.map((option) => <meta property="og:locale:alternate" content={localeTag(option)} />)}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader lang={lang} page={page} />
+    <slot />
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark footer-wordmark" href={withBase(lang === 'en' ? '/' : `/${lang}/`)}>
+          <span class="wordmark-mark" aria-hidden="true">D</span>
+          <span><strong>DEMRIVO</strong><small>TIME SERIES</small></span>
+        </a>
+        <p>{copy.footerRights}</p>
+        <a href={`mailto:support.demrivo@gmail.com`}>support.demrivo@gmail.com</a>
+      </div>
+    </footer>
+  </body>
+</html>

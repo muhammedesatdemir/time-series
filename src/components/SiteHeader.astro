@@ -1,0 +1,41 @@
+---
+import { LANGS, LANGUAGE_NAMES, SITE_COPY, type Lang } from '../data/siteCopy';
+import type { PageId } from '../data/routes';
+import { localizedPath } from '../utils/urls';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const copy = SITE_COPY[lang];
+const hubHref = localizedPath(lang, 'hub');
+const gamesHref = `${hubHref}#games`;
+---
+
+<a class="skip-link" href="#main">{copy.skipLink}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href={hubHref} aria-label={`Demrivo Time Series — ${copy.navHome}`}>
+      <span class="wordmark-mark" aria-hidden="true">D</span>
+      <span><strong>DEMRIVO</strong><small>TIME SERIES</small></span>
+    </a>
+    <nav class="primary-nav" aria-label={copy.navHome}>
+      <a href={hubHref} aria-current={page === 'hub' ? 'page' : undefined}>{copy.navHome}</a>
+      <a href={gamesHref}>{copy.navGames}</a>
+    </nav>
+    <nav class="language-nav" aria-label={copy.languageLabel}>
+      {LANGS.map((option) => (
+        <a
+          href={localizedPath(option, page)}
+          lang={option}
+          aria-current={option === lang ? 'page' : undefined}
+          aria-label={LANGUAGE_NAMES[option]}
+        >
+          {option.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

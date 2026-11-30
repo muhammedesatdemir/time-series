@@ -1,0 +1,19 @@
+{
+  "name": "@demrivo/time-series-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "assets:optimize": "node scripts/optimize-assets.mjs",
+    "build": "npm run assets:optimize && npm run check && astro build && node scripts/verify-output.mjs",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.19.0",
+    "astro": "7.4.13",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}
