@@ -32,9 +32,17 @@ interface GameDefinition {
   packageId: string;
   genre: string;
   icon: string;
+  featureGraphic: string;
+  screenshots: Record<Lang, string[]>;
   chest: string;
   ogImage: string;
   translations: Record<Lang, GameTranslation>;
+}
+
+function screenshotSet(game: GameId, lang: Lang, count: number): string[] {
+  return Array.from({ length: count }, (_, index) =>
+    `/screenshots/${game}/${lang}/${String(index + 1).padStart(2, '0')}.webp`,
+  );
 }
 
 export const GAMES: Record<GameId, GameDefinition> = {
@@ -43,7 +51,15 @@ export const GAMES: Record<GameId, GameDefinition> = {
     slug: 'time-market',
     packageId: 'com.demrivo.timemarket',
     genre: 'Arcade, timing, strategy',
-    icon: '/images/games/time-market/icon.svg',
+    icon: '/images/games/time-market/icon.webp',
+    featureGraphic: '/images/games/time-market/feature.webp',
+    screenshots: {
+      en: screenshotSet('time-market', 'en', 4),
+      tr: screenshotSet('time-market', 'tr', 4),
+      de: screenshotSet('time-market', 'de', 4),
+      es: screenshotSet('time-market', 'es', 4),
+      pt: screenshotSet('time-market', 'pt', 4),
+    },
     chest: '/images/games/time-market/vault-chest.webp',
     ogImage: '/images/og/time-market.png',
     translations: {
@@ -160,6 +176,14 @@ export const GAMES: Record<GameId, GameDefinition> = {
     packageId: 'com.demrivo.timethief',
     genre: 'Arcade, timing, reflexes',
     icon: '/images/games/time-thief/icon.webp',
+    featureGraphic: '/images/games/time-thief/feature.webp',
+    screenshots: {
+      en: screenshotSet('time-thief', 'en', 5),
+      tr: screenshotSet('time-thief', 'tr', 5),
+      de: screenshotSet('time-thief', 'en', 5),
+      es: screenshotSet('time-thief', 'es', 5),
+      pt: screenshotSet('time-thief', 'pt', 5),
+    },
     chest: '/images/games/time-thief/vault-chest.webp',
     ogImage: '/images/og/time-thief.png',
     translations: {
@@ -271,6 +295,14 @@ export const GAMES: Record<GameId, GameDefinition> = {
     packageId: 'com.demrivo.slowdodge',
     genre: 'Arcade, action, reflexes',
     icon: '/images/games/slow-dodge/icon.webp',
+    featureGraphic: '/images/games/slow-dodge/feature.webp',
+    screenshots: {
+      en: screenshotSet('slow-dodge', 'en', 4),
+      tr: screenshotSet('slow-dodge', 'tr', 4),
+      de: screenshotSet('slow-dodge', 'de', 4),
+      es: screenshotSet('slow-dodge', 'es', 4),
+      pt: screenshotSet('slow-dodge', 'pt', 4),
+    },
     chest: '/images/games/slow-dodge/vault-chest.webp',
     ogImage: '/images/og/slow-dodge.png',
     translations: {

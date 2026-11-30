@@ -1,30 +1,15 @@
 ---
-import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import type { GameId } from '../data/games';
-import type { Lang } from '../data/siteCopy';
 import { withBase } from '../config/site';
 
 interface Props {
   game: GameId;
-  lang: Lang;
   label: string;
-  fallback: string;
-  icon: string;
-  chest: string;
+  screenshots: string[];
   title: string;
 }
 
-const { game, lang, label, fallback, icon, chest, title } = Astro.props;
-const directory = fileURLToPath(new URL(`../../public/screenshots/${game}/`, import.meta.url));
-let files: string[] = [];
-try {
-  files = readdirSync(directory)
-    .filter((file) => /\.(?:png|jpe?g|webp)$/i.test(file))
-    .sort((a, b) => a.localeCompare(b));
-} catch (error) {
-  if (!(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')) throw error;
-}
+const { game, label, screenshots, title } = Astro.props;
 ---
 
 <section class="media-section" aria-labelledby={`screenshots-${game}`}>
@@ -32,28 +17,20 @@ try {
     <p class="eyebrow">{label}</p>
     <h2 id={`screenshots-${game}`}>{label}</h2>
   </div>
-  {files.length ? (
-    <div class="screenshot-grid">
-      {files.map((file, index) => (
-        <figure class="screenshot-frame">
+  <div class="screenshot-grid">
+    {screenshots.map((screenshot, index) => (
+      <figure class="screenshot-frame">
+        <a href={withBase(screenshot)} aria-label={`${title} — ${label} ${index + 1}`}>
           <img
-            src={withBase(`/screenshots/${game}/${file}`)}
+            src={withBase(screenshot)}
             alt={`${title} — ${label} ${index + 1}`}
             loading="lazy"
             decoding="async"
-            width="360"
-            height="640"
+            width="1072"
+            height="1920"
           />
-        </figure>
-      ))}
-    </div>
-  ) : (
-    <div class="screenshot-fallback" lang={lang}>
-      <div class="showcase-art" aria-hidden="true">
-        <img class="showcase-icon" src={withBase(icon)} alt="" width="88" height="88" loading="lazy" decoding="async" />
-        <img class="showcase-chest" src={withBase(chest)} alt="" width="132" height="132" loading="lazy" decoding="async" />
-      </div>
-      <p>{fallback}</p>
-    </div>
-  )}
+        </a>
+      </figure>
+    ))}
+  </div>
 </section>

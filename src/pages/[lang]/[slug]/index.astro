@@ -5,7 +5,7 @@ import { GAMES, GAME_IDS, googlePlayUrl, type GameId } from '../../../data/games
 import type { PageId } from '../../../data/routes';
 import { LANGS, SITE_COPY, type Lang } from '../../../data/siteCopy';
 import { localizedPath, localizedUrl } from '../../../utils/urls';
-import { withBase } from '../../../config/site';
+import { absoluteUrl, withBase } from '../../../config/site';
 
 export function getStaticPaths() {
   return LANGS.filter((lang) => lang !== 'en').flatMap((lang) =>
@@ -22,6 +22,11 @@ const title = `${text.title} — ${text.subtitle} | ${copy.studioEyebrow}`;
 const description = text.description;
 const storeUrl = googlePlayUrl(game);
 const gamePageUrl = localizedUrl(lang, page);
+const screenshots = game.screenshots[lang];
+const visualAssets = {
+  image: [absoluteUrl(game.featureGraphic)],
+  screenshot: screenshots.map(absoluteUrl),
+};
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -35,6 +40,7 @@ const jsonLd = {
       applicationCategory: 'GameApplication',
       operatingSystem: 'Android',
       url: gamePageUrl,
+      ...visualAssets,
       publisher: { '@type': 'Organization', name: 'Demrivo Time Series' },
       sameAs: storeUrl,
     },
@@ -46,6 +52,7 @@ const jsonLd = {
       operatingSystem: 'Android',
       installUrl: storeUrl,
       url: gamePageUrl,
+      ...visualAssets,
       publisher: { '@type': 'Organization', name: 'Demrivo Time Series' },
     },
     {
@@ -85,6 +92,16 @@ const jsonLd = {
             <img src={withBase(game.icon)} alt={`${text.title} app icon`} width="210" height="210" fetchpriority="high" />
           </div>
         </div>
+        <div class="feature-graphic-frame">
+          <img
+            src={withBase(game.featureGraphic)}
+            alt={`${text.title} feature graphic`}
+            width="1024"
+            height="500"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
       </section>
 
       <section class="section" aria-labelledby="play-heading">
@@ -112,11 +129,8 @@ const jsonLd = {
       <div class="content-width">
         <ScreenshotGallery
           game={id}
-          lang={lang}
           label={copy.screenshotLabel}
-          fallback={copy.screenshotFallback}
-          icon={game.icon}
-          chest={game.chest}
+          screenshots={screenshots}
           title={text.title}
         />
       </div>

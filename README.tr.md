@@ -54,7 +54,8 @@ kodları, bağımsız web sitesi deposuna dahil değildir.
 İngilizce içerik `/` altında sunulur; Türkçe, Almanca, İspanyolca ve Portekizce sürümler sırasıyla `/tr/`, `/de/`,
 `/es/` ve `/pt/` yollarındadır. Yerelleştirilmiş sayfalar canonical ve `hreflang` ilişkilerini, Open Graph
 metaverilerini ve yerelleştirilmiş ürün içeriğini barındırır. Her oyun-dil sayfası, görünür altı SSS ile birlikte
-`VideoGame`, `SoftwareApplication` ve `FAQPage` JSON-LD verilerini yayımlar.
+`VideoGame`, `SoftwareApplication` ve `FAQPage` JSON-LD verilerini yayımlar; oyun şemaları özellik grafiğine ve oyun
+ekran görüntülerine de referans verir.
 
 Statik çıktı; yerelleştirilmiş bir `sitemap.xml`, `robots.txt` içindeki tarayıcı yönergeleri, kısa bir `llms.txt` ve
 daha kapsamlı, çok dilli bir `llms-full.txt` içerir. Bu keşfedilebilirlik sinyalleri, arama ve yanıt sistemlerinin ürün
@@ -64,9 +65,13 @@ bilgilerini yorumlamasını kolaylaştırır; ancak sıralama veya öneri yerle�
 
 Astro, sayfaları statik HTML olarak üretir. Derleme süreci kendi kendine yeterlidir ve yalnızca bu depodaki
 `assets-src/{time-thief,slow-dodge,time-market}/` tanıtım görsellerini kullanır; upstream `apps/` dizinlerine bağımlı
-değildir. Görsel optimizasyon betiği, oyun görselleri için WebP ve Open Graph görselleri için PNG çıktısını
-`public/images/` altına üretir. Üretilen görseller, Astro önbelleği ve derleme çıktısı Git tarafından yok sayılır;
-`assets-src/` altındaki kaynak görseller sürüm kontrolünde tutulur.
+değildir. Her oyunun `assets-src/` klasöründe Play Store ikonu ve özellik grafiği kaynakları bulunur. Görsel
+optimizasyon betiği `public/images/` altına 512×512 ikon WebP'leri, 1024×500 özellik grafiği WebP'leri ve Open Graph
+PNG'leri üretir; optimize edilmiş, numaralandırılmış ve dile özgü oyun ekran görüntüleri WebP olarak
+`public/screenshots/<game>/<lang>/` altında yayımlanır. Büyük ham ekran görüntüsü dosyalarının bulunduğu `gorseller/`
+klasörü Git tarafından yok sayılır.
+`public/images/` altındaki üretilen görseller, Astro önbelleği ve derleme çıktısı da yok sayılır; `assets-src/`
+altındaki ikon ve özellik grafiği kaynakları sürüm kontrolünde tutulur.
 
 Canonical URL'ler varsayılan olarak proje Pages adresini kullanır:
 `https://muhammedesatdemir.github.io/time-series/`. Başka bir yerde barındırma için kaynak adresi ve temel yol

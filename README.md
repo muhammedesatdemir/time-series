@@ -53,7 +53,7 @@ their source code are not shipped with this standalone website.
 English is served at `/`; Turkish, German, Spanish and Portuguese are available at `/tr/`, `/de/`, `/es/` and
 `/pt/`. Localized pages include canonical and `hreflang` relationships, Open Graph metadata and localized product
 content. Each game-language page publishes `VideoGame`, `SoftwareApplication` and `FAQPage` JSON-LD alongside six
-visible FAQs.
+visible FAQs; the game schemas also reference the feature graphic and gameplay screenshots.
 
 The static output includes a localized `sitemap.xml`, crawler guidance in `robots.txt`, and both a concise
 `llms.txt` and a fuller multilingual `llms-full.txt`. These discovery signals make product information easier for
@@ -63,9 +63,12 @@ search and answer systems to interpret; they do not guarantee ranking or recomme
 
 Astro renders the pages to static HTML. The build is self-contained and reads only this repository's
 `assets-src/{time-thief,slow-dodge,time-market}/` marketing artwork; it has no dependency on the upstream `apps/`
-directories. The image optimization script produces WebP game art and Open Graph PNGs under `public/images/`.
-Generated images, the Astro cache and build output are ignored by Git; the source images in `assets-src/` remain
-tracked.
+directories. Each game's `assets-src/` folder holds its Play Store icon and feature-graphic source. The image
+optimization script produces 512×512 icon WebPs, 1024×500 feature-graphic WebPs and Open Graph PNGs under
+`public/images/`; optimized, numbered, language-specific gameplay screenshots are published as WebPs under
+`public/screenshots/<game>/<lang>/`.
+Large raw screenshot drops in `gorseller/` are ignored by Git. Generated `public/images/` assets, the Astro cache and
+build output are also ignored; source icons and feature graphics in `assets-src/` remain tracked.
 
 Canonical URLs default to the project Pages origin,
 `https://muhammedesatdemir.github.io/time-series/`. The origin and base path can be overridden with `SITE_ORIGIN`

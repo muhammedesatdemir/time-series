@@ -36,7 +36,6 @@ export interface SiteCopy {
   featuresLabel: string;
   howItPlays: string;
   screenshotLabel: string;
-  screenshotFallback: string;
   faqHeading: string;
   breadcrumbHome: string;
   privacyLink: string;
@@ -98,7 +97,6 @@ export const SITE_COPY = {
     featuresLabel: 'What makes it different',
     howItPlays: 'How it plays',
     screenshotLabel: 'Gameplay',
-    screenshotFallback: 'Gameplay screenshots will appear here when available.',
     faqHeading: 'Frequently asked questions',
     breadcrumbHome: 'Home',
     privacyLink: 'Privacy policy',
@@ -158,7 +156,6 @@ export const SITE_COPY = {
     featuresLabel: 'Öne çıkanlar',
     howItPlays: 'Oynanış',
     screenshotLabel: 'Oyun görüntüleri',
-    screenshotFallback: 'Oyun ekran görüntüleri eklendiğinde burada gösterilecek.',
     faqHeading: 'Sık sorulan sorular',
     breadcrumbHome: 'Ana sayfa',
     privacyLink: 'Gizlilik politikası',
@@ -218,7 +215,6 @@ export const SITE_COPY = {
     featuresLabel: 'Das Besondere',
     howItPlays: 'Spielprinzip',
     screenshotLabel: 'Gameplay',
-    screenshotFallback: 'Gameplay-Screenshots erscheinen hier, sobald sie verfügbar sind.',
     faqHeading: 'Häufige Fragen',
     breadcrumbHome: 'Startseite',
     privacyLink: 'Datenschutzerklärung',
@@ -278,7 +274,6 @@ export const SITE_COPY = {
     featuresLabel: 'Qué lo hace diferente',
     howItPlays: 'Cómo se juega',
     screenshotLabel: 'Juego en acción',
-    screenshotFallback: 'Las capturas del juego aparecerán aquí cuando estén disponibles.',
     faqHeading: 'Preguntas frecuentes',
     breadcrumbHome: 'Inicio',
     privacyLink: 'Política de privacidad',
@@ -338,7 +333,6 @@ export const SITE_COPY = {
     featuresLabel: 'O que o diferencia',
     howItPlays: 'Como funciona',
     screenshotLabel: 'Gameplay',
-    screenshotFallback: 'As capturas de tela aparecerão aqui quando estiverem disponíveis.',
     faqHeading: 'Perguntas frequentes',
     breadcrumbHome: 'Início',
     privacyLink: 'Política de privacidade',
